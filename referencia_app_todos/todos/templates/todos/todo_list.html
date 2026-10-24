@@ -1,0 +1,13 @@
+<h1>Tarefas</h1>
+<a href="{% url 'todo_create' %}">Nova tarefa</a>
+<ul>
+{% for todo in todo_list %}
+  <li>{{ todo.title }} ({{ todo.responsavel }})
+    {% if todo.finished_at %}finalizada{% else %}<a href="{% url 'todo_complete' todo.pk %}">finalizar</a>{% endif %}
+    <a href="{% url 'todo_update' todo.pk %}">editar</a>
+    <a href="{% url 'todo_delete' todo.pk %}">remover</a>
+  </li>
+{% empty %}
+  <li>Nenhuma tarefa.</li>
+{% endfor %}
+</ul>

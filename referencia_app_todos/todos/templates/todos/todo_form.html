@@ -1,0 +1,7 @@
+{% load crispy_forms_tags %}
+<h1>{% if object %}Editar{% else %}Nova{% endif %} tarefa</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form|crispy }}
+  <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

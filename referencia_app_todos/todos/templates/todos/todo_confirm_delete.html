@@ -1,0 +1,5 @@
+<form method="post">
+  {% csrf_token %}
+  <p>Remover "{{ object }}"?</p>
+  <button type="submit">Confirmar</button>
+</form>
