@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Pedido #{{ object.pk }}</h1>
+<p>
+    Cliente: <strong>{{ object.cliente }}</strong><br>
+    Vendedor: {{ object.vendedor|default:"-" }}<br>
+    Situação: {{ object.get_status_display }}
+</p>
+<table class="table">
+    <tr><th>Item</th><th>Preço unitário</th><th>Subtotal</th></tr>
+    {% for item in object.itens.all %}
+    <tr><td>{{ item }}</td><td>R$ {{ item.preco_unitario }}</td><td>R$ {{ item.subtotal }}</td></tr>
+    {% endfor %}
+    <tr><th colspan="2">Total</th><th>R$ {{ object.total }}</th></tr>
+</table>
+<div>
+    <a href="{% url 'pedido_excluir' object.pk %}" class="btn btn-outline-danger">Excluir pedido</a>
+    <a href="{% url 'pedido_lista' %}" class="btn btn-link">Voltar</a>
+</div>
+{% endblock %}

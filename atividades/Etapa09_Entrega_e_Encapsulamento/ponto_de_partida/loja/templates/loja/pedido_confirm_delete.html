@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Excluir pedido</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Excluir <strong>{{ object }}</strong>? Os itens do pedido serão apagados junto (composição).</p>
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a href="{% url 'pedido_detalhe' object.pk %}" class="btn btn-link">Voltar</a>
+</form>
+{% endblock %}

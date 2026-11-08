@@ -4,7 +4,7 @@ Códigos comentados para estudo, do Python básico ao Django. Cada arquivo roda 
 
 A ordem segue a apostila da disciplina. Estes arquivos são a versão para abrir no VS Code e executar.
 
-O app de lista de tarefas está na pasta ao lado, `referencia_app_todos`. Nada aqui substitui o projeto do grupo.
+O app de lista de tarefas está em `../projetos/referencia_app_todos`. O CRUD completo da disciplina, a Loja do Campus, está em `../atividades`. Nada aqui substitui o projeto do grupo.
 
 ## Como rodar
 

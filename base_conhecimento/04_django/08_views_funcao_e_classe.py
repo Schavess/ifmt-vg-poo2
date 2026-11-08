@@ -4,7 +4,7 @@ View por função e view por classe.
 A função faz os passos à mão. A classe herda de ListView, CreateView,
 UpdateView ou DeleteView e configura o que muda.
 
-Código real: referencia_app_todos/todos/views.py
+Código real: projetos/referencia_app_todos/todos/views.py
 Apostila, capítulos 9.2 e 14. Estação Code: tópicos "crud" e "cbv".
 
 Este arquivo não importa o Django. Mostra a diferença de forma.

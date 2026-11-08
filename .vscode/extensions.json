@@ -1,0 +1,9 @@
+{
+    // O VS Code oferece instalar estas extensões ao abrir o repositório
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.debugpy",
+        "batisteo.vscode-django",
+        "bierner.markdown-mermaid"
+    ]
+}

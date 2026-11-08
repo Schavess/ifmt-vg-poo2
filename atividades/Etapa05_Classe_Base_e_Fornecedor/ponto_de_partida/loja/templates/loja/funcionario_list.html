@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Funcionários</h1>
+<a class="btn btn-primary mb-3" href="{% url 'funcionario_novo' %}">Novo</a>
+<ul class="list-group">
+    {% for pessoa in object_list %}
+    <li class="list-group-item d-flex justify-content-between">
+        {{ pessoa }}
+        <span>
+            <a href="{% url 'funcionario_editar' pessoa.pk %}">editar</a> ·
+            <a href="{% url 'funcionario_excluir' pessoa.pk %}">excluir</a>
+        </span>
+    </li>
+    {% empty %}
+    <li class="list-group-item">Nenhum funcionário cadastrado.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

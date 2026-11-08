@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Entregas</h1>
+<table class="table">
+    <tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Turno</th><th>Situação</th><th></th></tr>
+    {% for entrega in object_list %}
+    <tr>
+        <td><a href="{% url 'pedido_detalhe' entrega.pedido.pk %}">#{{ entrega.pedido.pk }}</a></td>
+        <td>{{ entrega.pedido.cliente.nome }}</td>
+        <td>{{ entrega.data|date:"d/m/Y" }}</td>
+        <td>{{ entrega.get_turno_display }}</td>
+        <td>
+            {% if entrega.entregue_em %}entregue em {{ entrega.entregue_em|date:"d/m/Y" }}
+            {% elif entrega.atrasado %}<span class="text-danger">atrasada</span>
+            {% else %}faltam {{ entrega.dias_para_entrega }} dia(s){% endif %}
+        </td>
+        <td>
+            {% if not entrega.entregue_em %}
+            <form method="post" action="{% url 'entrega_concluir' entrega.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-success">Marcar como entregue</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Nenhuma entrega agendada.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

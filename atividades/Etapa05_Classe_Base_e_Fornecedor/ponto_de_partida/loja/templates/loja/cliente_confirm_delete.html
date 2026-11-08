@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Excluir</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Tem certeza de que quer excluir <strong>{{ object }}</strong>?</p>
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a href="{% url 'cliente_lista' %}" class="btn btn-link">Voltar</a>
+</form>
+{% endblock %}

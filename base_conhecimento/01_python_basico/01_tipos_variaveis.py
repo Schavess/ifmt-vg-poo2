@@ -38,6 +38,6 @@ print("int(17.9) corta, não arredonda:", int(17.9))
 print(f"{nome} tem {idade} anos e {altura:.2f} m.")
 
 # Input de verdade para o terminal do aluno:
-#     nome = input("Seu nome: ")
-# Este arquivo não chama input() para terminar sozinho quando você só quiser ler a saída.
-print("Entrada simulada. No laboratório, troque pela linha input() comentada acima.")
+nome_lido = input("Seu nome: ")
+print("Nome lido:", nome_lido)
+

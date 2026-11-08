@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Produtos</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+    <input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Buscar pelo nome">
+    <button class="btn btn-outline-secondary">Buscar</button>
+    <a class="btn btn-primary text-nowrap" href="{% url 'produto_novo' %}">Novo produto</a>
+</form>
+<table class="table">
+    <tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th></th></tr>
+    {% for produto in object_list %}
+    <tr>
+        <td><a href="{% url 'produto_detalhe' produto.pk %}">{{ produto.nome }}</a></td>
+        <td>{{ produto.categoria }}</td>
+        <td>R$ {{ produto.preco }}</td>
+        <td>{{ produto.estoque }}</td>
+        <td>
+            <a href="{% url 'produto_editar' produto.pk %}">editar</a> ·
+            <a href="{% url 'produto_excluir' produto.pk %}">excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Nenhum produto encontrado.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

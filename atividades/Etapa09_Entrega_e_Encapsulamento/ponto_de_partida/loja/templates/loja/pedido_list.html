@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Pedidos</h1>
+<a class="btn btn-primary mb-3" href="{% url 'pedido_novo' %}">Novo pedido</a>
+<table class="table">
+    <tr><th>Pedido</th><th>Cliente</th><th>Situação</th><th>Total</th></tr>
+    {% for pedido in object_list %}
+    <tr>
+        <td><a href="{% url 'pedido_detalhe' pedido.pk %}">#{{ pedido.pk }}</a></td>
+        <td>{{ pedido.cliente.nome }}</td>
+        <td>{{ pedido.get_status_display }}</td>
+        <td>R$ {{ pedido.total }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Nenhum pedido ainda.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

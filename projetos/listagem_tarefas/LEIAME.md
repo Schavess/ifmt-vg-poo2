@@ -19,14 +19,15 @@ O restante do código está como no repositório.
 
 ## Como rodar
 
-Na pasta deste projeto, com o ambiente ativado:
+Com o ambiente virtual da **raiz do repositório** ativado (veja o README principal):
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+cd projetos\listagem_tarefas
+python manage.py migrate
 python manage.py runserver
 ```
+
+No VS Code: abra o `manage.py` desta pasta e escolha **"Django: runserver (manage.py aberto)"** (F5).
 
 Abra http://127.0.0.1:8000/
 

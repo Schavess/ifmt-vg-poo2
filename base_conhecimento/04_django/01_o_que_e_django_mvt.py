@@ -2,7 +2,7 @@
 O que é o Django e como uma requisição atravessa o MVT.
 
 Não sobe servidor e não cria projeto. A turma já fez isso em agosto.
-O código de referência está em 04_Codigo/referencia_app_todos.
+O código de referência está em 04_Codigo/projetos/referencia_app_todos.
 
 Apostila, capítulos 9 e 10. Estação Code: tópico "web".
 

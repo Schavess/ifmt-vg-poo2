@@ -11,7 +11,7 @@ Autenticação diz quem é. Autorização diz se aquela pessoa pode aquela açã
 naquele registro. Uma não substitui a outra. Esconder o botão não protege a URL.
 
 Apostila, capítulos 9.4 e 14.3. Estação Code: "seguranca".
-Código real das rotas: referencia_app_todos/todos/urls.py
+Código real das rotas: projetos/referencia_app_todos/todos/urls.py
 
 Rode: python 09_urls_templates_csrf.py
 """

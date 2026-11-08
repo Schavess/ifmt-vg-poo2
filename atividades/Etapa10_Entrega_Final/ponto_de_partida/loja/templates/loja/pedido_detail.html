@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Pedido #{{ object.pk }}</h1>
+<p>
+    Cliente: <strong>{{ object.cliente }}</strong><br>
+    Vendedor: {{ object.vendedor|default:"-" }}<br>
+    Situação: {{ object.get_status_display }}
+</p>
+<table class="table">
+    <tr><th>Item</th><th>Preço unitário</th><th>Subtotal</th></tr>
+    {% for item in object.itens.all %}
+    <tr><td>{{ item }}</td><td>R$ {{ item.preco_unitario }}</td><td>R$ {{ item.subtotal }}</td></tr>
+    {% endfor %}
+    <tr><th colspan="2">Total</th><th>R$ {{ object.total }}</th></tr>
+</table>
+<h2 class="h5">Pagamento</h2>
+{% if pagamento %}
+    <p>{{ pagamento.forma_pagamento.nome }}: R$ {{ pagamento.valor }}{% if pagamento.parcelas > 1 %} em {{ pagamento.parcelas }}x{% endif %}</p>
+{% else %}
+    <a class="btn btn-success mb-3" href="{% url 'pagamento_novo' object.pk %}">Pagar</a>
+{% endif %}
+<h2 class="h5">Entrega</h2>
+{% if entrega %}
+    <p>{{ entrega }} ({{ entrega.get_turno_display }}){% if entrega.entregue_em %}: entregue{% endif %}</p>
+{% else %}
+    <a class="btn btn-outline-primary mb-3" href="{% url 'entrega_novo' object.pk %}">Agendar entrega</a>
+{% endif %}
+<div>
+    <a href="{% url 'pedido_excluir' object.pk %}" class="btn btn-outline-danger">Excluir pedido</a>
+    <a href="{% url 'pedido_lista' %}" class="btn btn-link">Voltar</a>
+</div>
+{% endblock %}

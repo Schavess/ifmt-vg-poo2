@@ -1,2 +1,6 @@
+# Um ambiente virtual na raiz do repositório serve para tudo (apostila, etapas e projetos):
+#   python -m venv .venv
+#   .\.venv\Scripts\Activate.ps1
+#   pip install -r requirements.txt
 Django>=5.2,<6.2
 crispy-bootstrap5

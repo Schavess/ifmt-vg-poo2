@@ -1,7 +1,7 @@
 """
 Model: classe que descreve uma tabela. Campo: atributo de classe.
 
-Espelho dos models reais em referencia_app_todos/todos/models.py
+Espelho dos models reais em projetos/referencia_app_todos/todos/models.py
 (Todo e Responsavel). Apostila, capítulos 9.1 e 11.
 
 No Django a primeira linha do arquivo é:

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block conteudo %}
+{# Um template para todas as listas: os nomes vêm do CrudMixin #}
+<h1>{{ titulo }}</h1>
+<a class="btn btn-primary mb-3" href="{% url rota_novo %}">Cadastrar {{ nome_singular }}</a>
+<ul class="list-group">
+    {% for objeto in object_list %}
+    <li class="list-group-item d-flex justify-content-between">
+        {{ objeto }}
+        <span>
+            <a href="{% url rota_editar objeto.pk %}">editar</a> ·
+            <a href="{% url rota_excluir objeto.pk %}">excluir</a>
+        </span>
+    </li>
+    {% empty %}
+    <li class="list-group-item">Nada cadastrado ainda.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

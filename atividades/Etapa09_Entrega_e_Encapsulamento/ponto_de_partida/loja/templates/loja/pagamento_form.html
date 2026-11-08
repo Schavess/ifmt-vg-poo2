@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block conteudo %}
+<h1>Pagar o pedido #{{ pedido.pk }}</h1>
+<p>Total do pedido: <strong>R$ {{ pedido.total }}</strong></p>
+<ul class="small text-muted">
+    <li>Pix: 5% de desconto</li>
+    <li>Cartão: até 3x sem juros; acima disso, acréscimo de 5%</li>
+    <li>Boleto: taxa de R$ 3,50</li>
+</ul>
+<form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-success">Confirmar pagamento</button>
+    <a href="{% url 'pedido_detalhe' pedido.pk %}" class="btn btn-link">Voltar</a>
+</form>
+{% endblock %}

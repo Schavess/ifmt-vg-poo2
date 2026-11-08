@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block conteudo %}
+<h1>Novo pedido</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <h2 class="h5 mt-4">Itens</h2>
+    {# o formset precisa do management_form: ele diz ao Django quantos itens vieram #}
+    {{ itens.management_form }}
+    {% if itens.non_form_errors %}<div class="alert alert-danger">{{ itens.non_form_errors }}</div>{% endif %}
+    <table class="table">
+        <tr><th>Produto</th><th>Quantidade</th></tr>
+        {% for item in itens %}
+        <tr>
+            <td>{{ item.produto }} {{ item.produto.errors }}</td>
+            <td>{{ item.quantidade }} {{ item.quantidade.errors }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button type="submit" class="btn btn-primary">Salvar pedido</button>
+    <a href="{% url 'pedido_lista' %}" class="btn btn-link">Voltar</a>
+</form>
+{% endblock %}
