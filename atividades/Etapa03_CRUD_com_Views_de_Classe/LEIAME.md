@@ -6,16 +6,46 @@
 
 **Ao final desta etapa:** categorias e produtos têm telas de listar, ver, criar, editar e excluir.
 
-## Antes de começar
+## Mão na massa: complete o molde
 
-Continue **no seu projeto** da etapa anterior. Se você se perdeu ou faltou, copie a pasta
-[`ponto_de_partida`](ponto_de_partida): é a loja exatamente como termina a etapa anterior.
+A pasta `molde` é a loja pronta até a etapa anterior, mais os arquivos novos desta etapa,
+com **lacunas marcadas `# TODO`** para você completar.
+Já fez a etapa anterior no seu próprio projeto? Pode continuar nele: procure no `molde` os mesmos
+`# TODO` e faça igual no seu.
 
-```powershell
-cd ponto_de_partida
-python manage.py migrate
-python manage.py runserver
-```
+**Como trabalhar**
+
+1. Abra a **pasta do repositório** no VS Code e ative o `.venv` da raiz (o README explica como criar,
+   é uma vez só). Depois entre no molde pelo terminal:
+
+   ```powershell
+   cd atividades\Etapa03_CRUD_com_Views_de_Classe\molde
+   ```
+
+2. Ache as lacunas com **Ctrl+Shift+F**, digitando `TODO` e, em *files to include*, `Etapa03_CRUD_com_Views_de_Classe`.
+   Faça **na ordem**: TODO 1, depois 2... O comentário diz o que escrever; troque a linha de
+   placeholder (`pass`, `return valor`...) pelo seu código.
+3. Depois de cada TODO, rode os testes **só desta etapa** e veja quais já passam:
+
+   ```powershell
+   python manage.py test loja.tests.Etapa03CrudTest
+   ```
+
+   `FAIL` ou `ERROR` não é bronca: é a lista do que falta. Leia a última linha do erro primeiro.
+4. No fim, rode `python manage.py test` (todas as etapas) e abra no navegador com
+   `python manage.py migrate` e `python manage.py runserver`.
+
+**As lacunas desta etapa**
+
+| Lacuna | Arquivo | O que fazer | Como saber se deu certo |
+|---|---|---|---|
+| TODO 1 | `loja/views.py` | Busca: sobrescreva get_queryset(self) | `test_busca_por_nome` |
+| TODO 2 | `loja/views.py` | Diga ao CreateView qual formulário usar (form_class = ProdutoForm) | `test_listas_abrem`, `test_cria_produto_pelo_formulario` |
+| TODO 3 | `loja/views.py` | O mesmo do TODO 2, agora no UpdateView (editar) | editar um produto no navegador |
+| TODO 4 | `loja/forms.py` | Validação de um campo só | `test_preco_zero_e_recusado` |
+
+> Travou? Os passos abaixo explicam cada parte com o código comentado. Tente primeiro; leia quando precisar.
+
 
 ## Passo 1 · Cinco classes, um CRUD
 
@@ -179,12 +209,12 @@ As views genéricas procuram nomes padronizados em `loja/templates/loja/`:
 ```
 
 O `{% csrf_token %}` é obrigatório em todo formulário `POST`; sem ele, o Django responde **403**.
-Os demais templates estão no `ponto_de_partida` da Etapa 4.
+Os demais templates já vêm prontos no `molde` da Etapa 4.
 
 ## Confira
 
-Se você está construindo a loja junto, copie o arquivo [`tests.py`](tests.py) desta pasta para
-`loja/tests.py` do seu projeto e rode:
+O `molde` já vem com o `tests.py` desta etapa. Se você está no seu próprio projeto, copie o arquivo
+[`tests.py`](tests.py) desta pasta para `loja/tests.py` e rode:
 
 ```powershell
 python manage.py makemigrations --check   # "No changes detected": migrations em dia

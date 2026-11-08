@@ -2,13 +2,6 @@
     // Usa o ambiente virtual da raiz do repositório (python -m venv .venv)
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
     "python.terminal.activateEnvironment": true,
-    // Templates do Django com destaque de sintaxe e atalhos de HTML
-    "files.associations": {
-        "**/templates/**/*.html": "django-html"
-    },
-    "emmet.includeLanguages": {
-        "django-html": "html"
-    },
     "files.exclude": {
         "**/__pycache__": true
     }

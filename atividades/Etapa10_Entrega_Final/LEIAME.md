@@ -6,16 +6,45 @@
 
 **Ao final desta etapa:** o projeto está pronto para entregar e apresentar.
 
-## Antes de começar
+## Mão na massa: complete o molde
 
-Continue **no seu projeto** da etapa anterior. Se você se perdeu ou faltou, copie a pasta
-[`ponto_de_partida`](ponto_de_partida): é a loja exatamente como termina a etapa anterior.
+A pasta `molde` é a loja pronta até a etapa anterior, mais os arquivos novos desta etapa,
+com **lacunas marcadas `# TODO`** para você completar.
+Já fez a etapa anterior no seu próprio projeto? Pode continuar nele: procure no `molde` os mesmos
+`# TODO` e faça igual no seu.
 
-```powershell
-cd ponto_de_partida
-python manage.py migrate
-python manage.py runserver
-```
+**Como trabalhar**
+
+1. Abra a **pasta do repositório** no VS Code e ative o `.venv` da raiz (o README explica como criar,
+   é uma vez só). Depois entre no molde pelo terminal:
+
+   ```powershell
+   cd atividades\Etapa10_Entrega_Final\molde
+   ```
+
+2. Ache as lacunas com **Ctrl+Shift+F**, digitando `TODO` e, em *files to include*, `Etapa10_Entrega_Final`.
+   Faça **na ordem**: TODO 1, depois 2... O comentário diz o que escrever; troque a linha de
+   placeholder (`pass`, `return valor`...) pelo seu código.
+3. Depois de cada TODO, rode os testes **só desta etapa** e veja quais já passam:
+
+   ```powershell
+   python manage.py test loja.tests.Etapa10EntregaFinalTest
+   ```
+
+   `FAIL` ou `ERROR` não é bronca: é a lista do que falta. Leia a última linha do erro primeiro.
+4. No fim, rode `python manage.py test` (todas as etapas) e abra no navegador com
+   `python manage.py migrate` e `python manage.py runserver`.
+
+**As lacunas desta etapa**
+
+| Lacuna | Arquivo | O que fazer | Como saber se deu certo |
+|---|---|---|---|
+| TODO 1 | `loja/views.py` | O painel da página inicial | os números aparecem na página inicial |
+| TODO 2 | `loja/management/commands/popular_loja.py` | Se ainda não há pedido, crie um de exemplo | `test_comando_popular_loja` |
+| TODO 3 | `setup/settings.py` | Para publicar: a chave e o DEBUG vêm de variáveis de ambiente | `set DJANGO_DEBUG=0` e o site roda sem a tela amarela de erro |
+
+> Travou? Os passos abaixo explicam cada parte com o código comentado. Tente primeiro; leia quando precisar.
+
 
 ## Passo 1 · Dados de exemplo com um comando
 
@@ -130,8 +159,8 @@ O `tests.py` final testa as 10 etapas. Rode-o antes de entregar.
 
 ## Confira
 
-Se você está construindo a loja junto, copie o arquivo [`tests.py`](tests.py) desta pasta para
-`loja/tests.py` do seu projeto e rode:
+O `molde` já vem com o `tests.py` desta etapa. Se você está no seu próprio projeto, copie o arquivo
+[`tests.py`](tests.py) desta pasta para `loja/tests.py` e rode:
 
 ```powershell
 python manage.py makemigrations --check   # "No changes detected": migrations em dia

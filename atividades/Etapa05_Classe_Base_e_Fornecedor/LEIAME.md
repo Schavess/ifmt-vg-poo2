@@ -6,16 +6,54 @@
 
 **Ao final desta etapa:** Cliente, Funcionário e Fornecedor usam a mesma classe base; cada view tem uma linha.
 
-## Antes de começar
+## Mão na massa: complete o molde
 
-Continue **no seu projeto** da etapa anterior. Se você se perdeu ou faltou, copie a pasta
-[`ponto_de_partida`](ponto_de_partida): é a loja exatamente como termina a etapa anterior.
+A pasta `molde` é a loja pronta até a etapa anterior, mais os arquivos novos desta etapa,
+com **lacunas marcadas `# TODO`** para você completar.
+Já fez a etapa anterior no seu próprio projeto? Pode continuar nele: procure no `molde` os mesmos
+`# TODO` e faça igual no seu.
+
+**Como trabalhar**
+
+1. Abra a **pasta do repositório** no VS Code e ative o `.venv` da raiz (o README explica como criar,
+   é uma vez só). Depois entre no molde pelo terminal:
+
+   ```powershell
+   cd atividades\Etapa05_Classe_Base_e_Fornecedor\molde
+   ```
+
+2. Ache as lacunas com **Ctrl+Shift+F**, digitando `TODO` e, em *files to include*, `Etapa05_Classe_Base_e_Fornecedor`.
+   Faça **na ordem**: TODO 1, depois 2... O comentário diz o que escrever; troque a linha de
+   placeholder (`pass`, `return valor`...) pelo seu código.
+3. Depois de cada TODO, rode os testes **só desta etapa** e veja quais já passam:
+
+   ```powershell
+   python manage.py test loja.tests.Etapa05ClasseBaseTest
+   ```
+
+   `FAIL` ou `ERROR` não é bronca: é a lista do que falta. Leia a última linha do erro primeiro.
+4. No fim, rode `python manage.py test` (todas as etapas) e abra no navegador com
+   `python manage.py migrate` e `python manage.py runserver`.
+
+**As lacunas desta etapa**
+
+| Lacuna | Arquivo | O que fazer | Como saber se deu certo |
+|---|---|---|---|
+| TODO 1 | `loja/models.py` | Crie os campos razao_social (CharField 120), cnpj (CharField 18, unique) | - |
+| TODO 2 | `loja/admin.py` | Registre o Fornecedor no admin (list_display razao_social, cnpj, contato) | Fornecedor aparece no `/admin/` |
+| TODO 3 | `loja/views.py` | Depois de salvar, volte para a lista do model | `test_fornecedor_usa_a_classe_base` |
+| TODO 4 | `loja/views.py` | Os templates genéricos precisam saber o título e o nome das rotas | `test_listas_genericas_abrem` |
+| TODO 5 | `loja/views.py` | As 4 views do fornecedor | `test_fornecedor_usa_a_classe_base` |
+
+Terminados os TODO do `models.py`, crie a tabela no banco (sem isso os testes dão *no such table*):
 
 ```powershell
-cd ponto_de_partida
+python manage.py makemigrations
 python manage.py migrate
-python manage.py runserver
 ```
+
+> Travou? Os passos abaixo explicam cada parte com o código comentado. Tente primeiro; leia quando precisar.
+
 
 ## Passo 1 · O mixin
 
@@ -153,8 +191,8 @@ Fornecedor é empresa: **não** herda de `Pessoa`. Herança é para "é um tipo 
 
 ## Confira
 
-Se você está construindo a loja junto, copie o arquivo [`tests.py`](tests.py) desta pasta para
-`loja/tests.py` do seu projeto e rode:
+O `molde` já vem com o `tests.py` desta etapa. Se você está no seu próprio projeto, copie o arquivo
+[`tests.py`](tests.py) desta pasta para `loja/tests.py` e rode:
 
 ```powershell
 python manage.py makemigrations --check   # "No changes detected": migrations em dia

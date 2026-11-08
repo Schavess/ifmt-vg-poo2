@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Loja do Campus</h1>
+<p class="lead">Projeto de exemplo de POO II: um CRUD com 10 models, construído etapa por etapa.</p>
+<div class="row">
+    {% for nome, valor in numeros %}
+    <div class="col-6 col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6">{{ valor }}</div>
+                <div class="text-muted">{{ nome }}</div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

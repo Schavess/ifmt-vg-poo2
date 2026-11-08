@@ -1,6 +1,6 @@
 # Atividades: a Loja do Campus em 10 etapas
 
-Um CRUD com **10 models**, construído passo a passo, do **diagrama UML** à **entrega final**. A loja é o exemplo resolvido; a cada etapa, você aplica o mesmo passo no **projeto do seu grupo** (a seção "No seu projeto" de cada `LEIAME.md` é o que vale nota).
+Um CRUD com **10 models**, construído passo a passo, do **diagrama UML** à **entrega final**. Ninguém começa do zero: cada etapa traz um **molde**, a loja com **lacunas `# TODO`** numeradas para você completar, e os **testes** dizem o que já está certo. Depois, você aplica o mesmo passo no **projeto do seu grupo** (a seção "No seu projeto" de cada `LEIAME.md` é o que vale nota).
 
 | Etapa | O que se constrói | Conceito de OO | Testes |
 |---|---|---|---|
@@ -19,19 +19,23 @@ Um CRUD com **10 models**, construído passo a passo, do **diagrama UML** à **e
 
 ```
 EtapaNN_Tema/
-├── LEIAME.md          ← leia primeiro: o passo a passo, com o código
-├── tests.py           ← os testes da loja até esta etapa
-└── ponto_de_partida/  ← a loja como termina a etapa anterior (para quem se perdeu)
+├── LEIAME.md   ← leia primeiro: o que fazer, a tabela de lacunas e a explicação de cada parte
+├── molde/      ← a loja até a etapa anterior + as lacunas # TODO desta etapa (é aqui que você trabalha)
+└── tests.py    ← os testes da loja até esta etapa (já estão dentro do molde)
 ```
 
-## Como rodar uma etapa
+## Como fazer uma etapa
 
 Com o ambiente virtual da raiz ativado (veja o README principal):
 
 ```powershell
-cd atividades\Etapa06_Pedido_e_Itens\ponto_de_partida
-python manage.py migrate
-python manage.py runserver
+cd atividades\Etapa06_Pedido_e_Itens\molde
+python manage.py test loja.tests.Etapa06ComposicaoTest   # mostra o que falta (FAIL/ERROR)
 ```
+
+1. Procure as lacunas com **Ctrl+Shift+F** > `TODO` e complete **na ordem** (TODO 1, 2, 3...).
+2. Rode os testes da etapa depois de cada lacuna. Se a etapa cria model novo, rode antes
+   `python manage.py makemigrations` e `python manage.py migrate`.
+3. Tudo OK? Suba o site (`python manage.py migrate` e `python manage.py runserver`) e veja funcionando.
 
 Ou abra o `manage.py` da pasta e escolha **"Django: runserver (manage.py aberto)"** no VS Code.

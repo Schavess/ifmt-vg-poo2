@@ -39,8 +39,8 @@ depois num **CRUD Django com 10 models**, construído em **10 etapas**, do UML �
 
 | Pasta | O que é | Para quê |
 |---|---|---|
-| 📘 [`apostila`](apostila) | A apostila (PDF e Word) e os exemplos em Python dos capítulos 1 a 7 | Estudar os pilares com código que roda |
-| 🧱 [`atividades`](atividades) | A Loja do Campus em 10 etapas: passo a passo, ponto de partida e testes | Construir o CRUD e aplicar cada passo no projeto do grupo |
+| 📘 [`apostila`](apostila) | A apostila (PDF e Word), os exemplos e as práticas com lacunas `# TODO` dos capítulos 1 a 7 | Estudar os pilares com código que roda |
+| 🧱 [`atividades`](atividades) | A Loja do Campus em 10 etapas: molde com lacunas `# TODO`, explicação e testes | Construir o CRUD e aplicar cada passo no projeto do grupo |
 | 🗂️ [`projetos`](projetos) | A listagem de tarefas feita em aula com o Prof. Victor e o app `todos` de referência | Consultar o que a turma já construiu |
 | 🔎 [`base_conhecimento`](base_conhecimento) | Scripts curtos, do Python básico ao Django | Consulta rápida |
 | ⚙️ `.vscode` | Configuração pronta do VS Code: Python do `.venv`, extensões e execução com F5 | Não precisa mexer |
@@ -82,13 +82,13 @@ flowchart LR
 | [04](atividades/Etapa04_Heranca_Pessoa) | herança e polimorfismo | [09](atividades/Etapa09_Entrega_e_Encapsulamento) | encapsulamento |
 | [05](atividades/Etapa05_Classe_Base_e_Fornecedor) | herança de views | [10](atividades/Etapa10_Entrega_Final) | integração e entrega |
 
-**Como fazer cada etapa:** leia o `LEIAME.md` da etapa, faça o passo a passo **na loja**, confira com `python manage.py test` e aplique o mesmo passo **no projeto do seu grupo** (seção "No seu projeto": é o que vale nota).
+**Como fazer cada etapa:** leia o `LEIAME.md` da etapa, abra o `molde` e complete as lacunas `# TODO` na ordem, conferindo com `python manage.py test` depois de cada uma e aplique o mesmo passo **no projeto do seu grupo** (seção "No seu projeto": é o que vale nota).
 
 ```
 atividades/EtapaNN_Tema/
-├── LEIAME.md          ← o passo a passo, com o código
-├── tests.py           ← os testes da loja até esta etapa
-└── ponto_de_partida/  ← a loja como termina a etapa anterior (se você se perdeu)
+├── LEIAME.md   ← leia primeiro: o que fazer, a tabela de lacunas e a explicação de cada parte
+├── molde/      ← a loja até a etapa anterior + as lacunas # TODO desta etapa (é aqui que você trabalha)
+└── tests.py    ← os testes da loja até esta etapa (já estão dentro do molde)
 ```
 
 > 🔄 **Saiu etapa nova?** Baixe o ZIP de novo ou rode `git pull`. O seu projeto fica na sua própria pasta e não é afetado.
@@ -109,7 +109,7 @@ Com o `.venv` ativo, use o menu **Executar e depurar** (`Ctrl+Shift+D`) ou **F5*
 Pelo terminal dá no mesmo:
 
 ```powershell
-cd atividades\Etapa10_Entrega_Final\ponto_de_partida
+cd atividades\Etapa10_Entrega_Final\molde
 python manage.py migrate
 python manage.py runserver
 ```

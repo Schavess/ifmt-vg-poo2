@@ -7,6 +7,49 @@
 
 **Ao final desta etapa:** o diagrama de classes das 10 entidades está pronto e o projeto Django abre no navegador.
 
+## Mão na massa: complete o molde
+
+A pasta `molde` é o projeto como sai dos comandos `django-admin startproject setup .` e
+`python manage.py startapp loja` (Passo 3, mais abaixo), com **lacunas marcadas `# TODO`**.
+Já fez a etapa anterior no seu próprio projeto? Pode continuar nele: procure no `molde` os mesmos
+`# TODO` e faça igual no seu.
+
+**Como trabalhar**
+
+1. Abra a **pasta do repositório** no VS Code e ative o `.venv` da raiz (o README explica como criar,
+   é uma vez só). Depois entre no molde pelo terminal:
+
+   ```powershell
+   cd atividades\Etapa01_UML_e_Projeto\molde
+   ```
+
+2. Ache as lacunas com **Ctrl+Shift+F**, digitando `TODO` e, em *files to include*, `Etapa01_UML_e_Projeto`.
+   Faça **na ordem**: TODO 1, depois 2... O comentário diz o que escrever; troque a linha de
+   placeholder (`pass`, `return valor`...) pelo seu código.
+3. Depois de cada TODO, rode os testes **só desta etapa** e veja quais já passam:
+
+   ```powershell
+   python manage.py test loja.tests.Etapa01ProjetoTest
+   ```
+
+   `FAIL` ou `ERROR` não é bronca: é a lista do que falta. Leia a última linha do erro primeiro.
+4. No fim, rode `python manage.py test` (todas as etapas) e abra no navegador com
+   `python manage.py migrate` e `python manage.py runserver`.
+
+**As lacunas desta etapa**
+
+| Lacuna | Arquivo | O que fazer | Como saber se deu certo |
+|---|---|---|---|
+| TODO 1 | `setup/settings.py` | Registre o nosso app | `python manage.py check` sem erro |
+| TODO 2 | `setup/settings.py` | Deixe o Django em português e no fuso de Cuiabá | a tela de erro do Django em português |
+| TODO 3 | `setup/settings.py` | Diga onde ficam os templates do projeto | - |
+| TODO 4 | `loja/views.py` | Crie a view da página inicial | - |
+| TODO 5 | `loja/urls.py` | Ligue o endereço vazio "" à HomeView, com o nome "home" | - |
+| TODO 6 | `setup/urls.py` | Inclua as rotas do app | `test_pagina_inicial_abre` |
+
+> Travou? Os passos abaixo explicam cada parte com o código comentado. Tente primeiro; leia quando precisar.
+
+
 ## O enunciado
 
 > A **Loja do Campus** vende lanches e material de papelaria. Cada **produto** pertence a uma **categoria**,
@@ -234,8 +277,8 @@ Abra http://127.0.0.1:8000/ : aparece **Loja do Campus**.
 
 ## Confira
 
-Se você está construindo a loja junto, copie o arquivo [`tests.py`](tests.py) desta pasta para
-`loja/tests.py` do seu projeto e rode:
+O `molde` já vem com o `tests.py` desta etapa. Se você está no seu próprio projeto, copie o arquivo
+[`tests.py`](tests.py) desta pasta para `loja/tests.py` e rode:
 
 ```powershell
 python manage.py makemigrations --check   # "No changes detected": migrations em dia

@@ -6,16 +6,54 @@
 
 **Ao final desta etapa:** um pedido é criado junto com os seus itens, numa tela só.
 
-## Antes de começar
+## Mão na massa: complete o molde
 
-Continue **no seu projeto** da etapa anterior. Se você se perdeu ou faltou, copie a pasta
-[`ponto_de_partida`](ponto_de_partida): é a loja exatamente como termina a etapa anterior.
+A pasta `molde` é a loja pronta até a etapa anterior, mais os arquivos novos desta etapa,
+com **lacunas marcadas `# TODO`** para você completar.
+Já fez a etapa anterior no seu próprio projeto? Pode continuar nele: procure no `molde` os mesmos
+`# TODO` e faça igual no seu.
+
+**Como trabalhar**
+
+1. Abra a **pasta do repositório** no VS Code e ative o `.venv` da raiz (o README explica como criar,
+   é uma vez só). Depois entre no molde pelo terminal:
+
+   ```powershell
+   cd atividades\Etapa06_Pedido_e_Itens\molde
+   ```
+
+2. Ache as lacunas com **Ctrl+Shift+F**, digitando `TODO` e, em *files to include*, `Etapa06_Pedido_e_Itens`.
+   Faça **na ordem**: TODO 1, depois 2... O comentário diz o que escrever; troque a linha de
+   placeholder (`pass`, `return valor`...) pelo seu código.
+3. Depois de cada TODO, rode os testes **só desta etapa** e veja quais já passam:
+
+   ```powershell
+   python manage.py test loja.tests.Etapa06ComposicaoTest
+   ```
+
+   `FAIL` ou `ERROR` não é bronca: é a lista do que falta. Leia a última linha do erro primeiro.
+4. No fim, rode `python manage.py test` (todas as etapas) e abra no navegador com
+   `python manage.py migrate` e `python manage.py runserver`.
+
+**As lacunas desta etapa**
+
+| Lacuna | Arquivo | O que fazer | Como saber se deu certo |
+|---|---|---|---|
+| TODO 1 | `loja/models.py` | O total do pedido é a soma dos subtotais dos itens | `test_total_soma_os_itens` |
+| TODO 2 | `loja/models.py` | Composição: o pedido é DONO dos itens | `test_apagar_pedido_apaga_os_itens` |
+| TODO 3 | `loja/models.py` | Congele o preço | `test_preco_fica_congelado_no_item` |
+| TODO 4 | `loja/models.py` | Subtotal = preço unitário vezes quantidade | `test_total_soma_os_itens` |
+| TODO 5 | `loja/views.py` | Salve o todo e depois as partes | `test_cria_pedido_com_itens_pelo_formulario` |
+
+Terminados os TODO do `models.py`, crie a tabela no banco (sem isso os testes dão *no such table*):
 
 ```powershell
-cd ponto_de_partida
+python manage.py makemigrations
 python manage.py migrate
-python manage.py runserver
 ```
+
+> Travou? Os passos abaixo explicam cada parte com o código comentado. Tente primeiro; leia quando precisar.
+
 
 ## Passo 1 · Os models
 
@@ -164,8 +202,8 @@ O `management_form` é obrigatório: é ele que diz ao Django quantas linhas de 
 
 ## Confira
 
-Se você está construindo a loja junto, copie o arquivo [`tests.py`](tests.py) desta pasta para
-`loja/tests.py` do seu projeto e rode:
+O `molde` já vem com o `tests.py` desta etapa. Se você está no seu próprio projeto, copie o arquivo
+[`tests.py`](tests.py) desta pasta para `loja/tests.py` e rode:
 
 ```powershell
 python manage.py makemigrations --check   # "No changes detected": migrations em dia
