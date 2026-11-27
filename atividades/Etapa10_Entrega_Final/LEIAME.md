@@ -41,7 +41,7 @@ Já fez a etapa anterior no seu próprio projeto? Pode continuar nele: procure n
 |---|---|---|---|
 | TODO 1 | `loja/views.py` | O painel da página inicial | os números aparecem na página inicial |
 | TODO 2 | `loja/management/commands/popular_loja.py` | Se ainda não há pedido, crie um de exemplo | `test_comando_popular_loja` |
-| TODO 3 | `setup/settings.py` | Para publicar: a chave e o DEBUG vêm de variáveis de ambiente | `set DJANGO_DEBUG=0` e o site roda sem a tela amarela de erro |
+| TODO 3 | `setup/settings.py` | Para publicar: a chave e o DEBUG vêm de variáveis de ambiente | no PowerShell, `$env:DJANGO_DEBUG = "0"`, e o site roda sem a tela amarela de erro |
 
 > Travou? Os passos abaixo explicam cada parte com o código comentado. Tente primeiro; leia quando precisar.
 
@@ -149,7 +149,19 @@ Em `setup/settings.py`:
 ```python
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-...")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 ```
+
+Com o `DEBUG` desligado, o Django só atende os endereços de `ALLOWED_HOSTS`: com a lista vazia, o
+`runserver` nem sobe. Para testar no PowerShell:
+
+```powershell
+$env:DJANGO_DEBUG = "0"
+python manage.py runserver
+```
+
+Abra um endereço que não existe (http://127.0.0.1:8000/nada/): aparece só "Not Found", sem a tela
+amarela com os detalhes do código. Para voltar ao normal: `Remove-Item Env:DJANGO_DEBUG`.
 
 A chave de verdade de um servidor nunca vai para o GitHub.
 

@@ -29,7 +29,7 @@ SECRET_KEY = "django-insecure-^ons&1xdm(%43_c^p@!it6)fv9!qvja(dy793$gt%c&t24oprd
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]  # com DEBUG desligado, o Django só atende os endereços desta lista
 
 
 # Application definition
